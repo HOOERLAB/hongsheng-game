@@ -1,60 +1,21 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>红绳夜话 · 深空都市</title>
-<style>*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b0620,#160a35);color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;padding:16px 16px 96px}
-h1{color:#c4b5fd;text-align:center}.glass{background:rgba(255,255,255,.08);border:1px solid rgba(196,181,253,.45);border-radius:22px;padding:18px;margin:14px 0;backdrop-filter:blur(10px)}
-img.hero{width:100%;border-radius:24px;border:2px solid #7c3aed}button{display:block;width:100%;margin:10px 0;padding:16px;border-radius:16px;border:2px solid #a78bfa;background:rgba(76,29,149,.75);color:#e0e7ff;font-size:17px;font-weight:800}
-input{width:100%;padding:16px;border-radius:16px;border:2px solid #7c3aed;background:#120826;color:#fff;font-size:17px}
-.msg{margin:10px 0;padding:12px 16px;border-radius:18px;max-width:85%}.him{background:rgba(255,255,255,.12)}.me{background:#6d28d9;margin-left:auto;text-align:right}
-.bar{background:#2d195f;height:20px;border-radius:999px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#db2777,#a78bfa);transition:.4s}
-.nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(10,5,30,.94);border-top:1px solid #7c3aed;padding:12px 4px 22px;text-align:center;font-weight:800}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid img{width:100%;border-radius:18px}@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.02)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes flip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
-@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@keyframes glow{0%,100%{box-shadow:0 0 12px rgba(167,139,250,.5)}50%{box-shadow:0 0 34px rgba(219,39,119,.9)}}
-.hero{animation:float 4s ease-in-out infinite}.glass{animation:fadeUp .7s both}button:active{transform:scale(.96)}#card{animation:flip .6s both;font-size:22px;color:#fde68a}.hit{animation:shake .3s}</style></head><body>
-<h1>🌌 红绳夜话 · 深空都市</h1>
-<div class="glass">猎人档案 · 好感 <b id="like">50</b> · 体力 <b id="stam">100</b> · 金币 <b id="coin">1280</b>
-<div class="bar"><div class="fill" id="likebar" style="width:50%"></div></div>
-<button onclick="sign()">📅 每日签到</button></div>
-<img class="hero" src="heroes/ceo.webp"><div class="glass"><h2>陆沉星 · 星舰指挥官</h2><p>超能力：星舰共鸣。冷面医生沈烬、天才黑客顾夜阑、神秘画家裴无咎在图鉴中等你。</p>
-<div class="grid"><img src="heroes/doctor.webp"><img src="heroes/young.webp"></div></div>
-<div class="glass"><h2>💬 聊天 · 自由输入</h2><div id="chat"><div class="msg him">陆沉星：猎人，今晚深空都市有流浪体出没，跟紧我。</div><div class="msg him">🎙️ 语音条 12″</div><div class="msg him">😏</div></div>
-<input id="inp" placeholder="自由输入回复…"><button onclick="send()">发送</button></div>
-<div class="glass"><h2>📖 第一章 · 深空初遇</h2><p id="story">警报响起，流浪体撕裂夜空。陆沉星挡在你身前：「别怕，有我。」</p>
-<button onclick="choice(10,'你握紧武器与他并肩作战，他眼底闪过赞赏。')">并肩作战</button>
-<button onclick="choice(5,'你退到他身后，他护得更紧了。')">躲到他身后</button>
-<button onclick="choice(15,'你冲上前一击命中，他低笑：「不愧是我的猎人。」')">主动出击</button></div>
-<div class="glass"><h2>💌 约会</h2>
-<button onclick="date('咖啡馆','heroes/senior.webp')">咖啡馆</button>
-<button onclick="date('天文台','heroes/ceo.webp')">天文台</button>
-<button onclick="date('海边','heroes/young.webp')">海边</button>
-<div id="cg"></div></div>
-<div class="glass"><h2>🎴 星愿抽卡</h2><p>保底进度 <b id="pity">0</b>/10</p><button onclick="gacha()">抽一次</button><p id="card"></p><p>图鉴：<span id="album">暂无</span></p></div>
-<div class="glass"><h2>⚔️ 打流浪体</h2><p>点击攻击，赢了加好感。血量 <b id="hp">30</b></p><button onclick="hit()">攻击</button></div>
-<div class="glass"><h2>🌐 朋友圈</h2><p>陆沉星：今晚的星空，只想和一个人看。</p><button onclick="alert('已点赞，他回复：就知道你会来。')">点赞评论</button></div>
-<div class="glass"><h2>💾 存档</h2><button onclick="exportSave()">导出存档</button><button onclick="importSave()">导入存档</button></div>
-<canvas id="stars" style="position:fixed;inset:0;z-index:-1"></canvas>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>陆沉星 · 聊天</title>
+<style>body{margin:0;background:linear-gradient(180deg,#0b0620,#1a0b35);color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;padding:16px}
+.head{display:flex;gap:14px;align-items:center}.head img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #a78bfa}
+.msg{margin:12px 0;padding:14px 18px;border-radius:20px;max-width:82%;line-height:1.6}.him{background:rgba(255,255,255,.12)}.me{background:#6d28d9;margin-left:auto;text-align:right}
+input{width:72%;padding:16px;border-radius:16px;border:2px solid #7c3aed;background:#120826;color:#fff;font-size:17px}
+button{padding:16px 22px;border-radius:16px;border:2px solid #a78bfa;background:#4c1d95;color:#fff;font-weight:800}</style></head><body>
+<div class="head"><img src="heroes/ceo.webp"><div><h2 style="margin:0">陆沉星</h2><p style="color:#c4b5fd;margin:4px 0">星舰指挥官 · 在线 · 好感 <b id="like">50</b></p></div></div>
+<div id="chat"><div class="msg him">猎人，还没睡？深空都市今晚很安静，我想听你说话。</div></div>
+<div style="position:fixed;left:16px;right:16px;bottom:18px"><input id="inp" placeholder="自由输入…"><button onclick="send()">发送</button></div>
 <script>
-let c=document.getElementById('stars'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
-let pts=Array.from({length:140},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+0.5,s:Math.random()*0.6+0.2}));
-(function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#c4b5fd';pts.forEach(p=>{x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();p.y+=p.s;if(p.y>c.height)p.y=0});requestAnimationFrame(draw)})();
-document.addEventListener('touchmove',e=>{let t=e.touches[0];document.querySelectorAll('.hero').forEach(el=>{el.style.transform=`translate(${(t.clientX/innerWidth-.5)*10}px,${(t.clientY/innerHeight-.5)*10}px) scale(1.02)`})});
-function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.9;u.pitch=.55;let vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('zh'));let m=vs.find(v=>/male|男|Yunyang|Kangkang|Chen/i.test(v.name))||vs[vs.length-1];if(m)u.voice=m;speechSynthesis.speak(u)}
-</script>
-<div class="glass"><h2>🎙️ 男主语音</h2><button onclick="speak('猎人，今晚跟紧我，别怕。')">播放陆沉星语音条</button></div>
-<div class="nav"><div>🏠<br>主页</div><div>💬<br>聊天</div><div>📖<br>剧情</div><div>🎴<br>抽卡</div><div>👤<br>我的</div></div>
-<script>
-let S=JSON.parse(localStorage.getItem('deepspace')||'{"like":50,"stam":100,"coin":1280,"pity":0,"cards":[]}');
-function save(){localStorage.setItem('deepspace',JSON.stringify(S));like.textContent=S.like;stam.textContent=S.stam;coin.textContent=S.coin;pity.textContent=S.pity;likebar.style.width=Math.min(S.like,100)+'%';album.textContent=S.cards.join('、')||'暂无'}
-function sign(){S.coin+=100;S.stam=100;save();alert('签到成功，金币+100，体力回满')}
-function send(){let v=inp.value.trim();if(!v)return;chat.innerHTML+=`<div class="msg me">${v}</div>`;inp.value='';S.like+=3;
-let r=v.includes('喜欢')?'陆沉星：……我也是。':v.includes('怕')?'陆沉星：别怕，我在。':'陆沉星：嗯，我听着。继续说。';
-setTimeout(()=>{chat.innerHTML+=`<div class="msg him">${r}</div>`;save()},500);save()}
-function choice(n,t){S.like+=n;story.textContent=t+' 第一章完成，好感+'+n;save()}
-function date(place,img){S.like+=10;cg.innerHTML=`<p>${place}约会完成，CG已解锁进相册，好感+10</p><img class="hero" src="${img}">`;save()}
-function gacha(){S.pity++;let r=Math.random();let c=S.pity>=10||r<.1?'SSR · 星舰之约':r<.4?'SR · 夜话':'R · 心跳';if(c.startsWith('SSR'))S.pity=0;S.cards.push(c);card.style.animation='none';void card.offsetWidth;card.style.animation='';card.textContent='🎴 抽到 '+c;save()}
-let hpv=30;function hit(){hpv-=10;hp.textContent=Math.max(hpv,0);if(hpv<=0){S.like+=10;alert('胜利！好感+10');hpv=30;hp.textContent=30;save()}}
-function exportSave(){prompt('复制存档',JSON.stringify(S))}
-function importSave(){let v=prompt('粘贴存档');if(v){S=JSON.parse(v);save();alert('导入成功')}}
-save();
+let like=50,memory=[];
+function reply(v){memory.push(v);
+if(/喜欢|爱/.test(v))return '……你再说一次。我想录下来，放在星舰驾驶舱里天天听。';
+if(/怕|累|难过/.test(v))return '过来。靠着我，今晚什么都不用想，我守着你。';
+if(/晚安|睡/.test(v))return '晚安，猎人。梦里见，我在星空那头等你。';
+if(/你是谁|名字/.test(v))return '陆沉星，星舰指挥官。也是……只对你心软的人。';
+return '嗯，我在听。你说的每句话，我都记住了。继续。'}
+function send(){let v=inp.value.trim();if(!v)return;chat.innerHTML+=`<div class="msg me">${v}</div>`;inp.value='';like+=3;document.getElementById('like').textContent=like;
+setTimeout(()=>{chat.innerHTML+=`<div class="msg him">${reply(v)}</div>`;scrollTo(0,document.body.scrollHeight)},600)}
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 </script></body></html>
