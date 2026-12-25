@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>红绳夜话</title>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>红绳夜话</title><link rel="preload" as="image" href="heroes/ceo.webp"><link rel="preload" as="image" href="heroes/doctor.webp">
 <style>*{box-sizing:border-box}body{margin:0;background:#050308;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;padding:18px}
 h1{text-align:center;letter-spacing:6px}h1 span{color:#e11d48}.sub{text-align:center;color:#fda4af;letter-spacing:3px;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{border:2px solid #881337;border-radius:22px;overflow:hidden;background:#12060d;cursor:pointer}
@@ -17,10 +17,10 @@ button{padding:16px 20px;border-radius:16px;border:2px solid #fb7185;background:
 <button style="display:block;width:100%" onclick="gacha()">抽一次</button></div>
 <div style="border:2px solid #881337;border-radius:22px;padding:18px;margin:14px 0;background:#12060d"><h2>💌 约会 · 📅 签到 · 🎙️ 语音</h2>
 <button style="display:block;width:100%;margin:10px 0" onclick="alert('天文台约会完成，CG解锁')">天文台约会</button>
-<button style="display:block;width:100%;margin:10px 0" onclick="alert('签到成功，金币+100')">每日签到</button>
+<button style="display:block;width:100%;margin:10px 0" onclick="this.textContent='✅ 已签到，金币+100';this.disabled=true">每日签到</button>
 <button style="display:block;width:100%" onclick="speak()">男主语音条</button></div></div>
 <script>
-let pity=0;function gacha(){pity++;let c=pity>=10||Math.random()<.1?'SSR · 星舰之约':Math.random()<.4?'SR · 夜话':'R · 心跳';if(c.startsWith('SSR'))pity=0;card.textContent='抽到 '+c+' · 保底 '+pity+'/10'}
+let pity=0;function gacha(){pity++;let c=pity>=10||Math.random()<.1?'SSR · 星舰之约':Math.random()<.4?'SR · 夜话':'R · 心跳';if(c.startsWith('SSR'))pity=0;card.innerHTML='🎴 抽到 '+c+' · 保底 '+pity+'/10<br><img src="heroes/ceo.webp" style="width:100%;border-radius:18px;margin-top:10px">'}
 function speak(){let u=new SpeechSynthesisUtterance('猎人，今晚跟紧我，别怕。');u.lang='zh-CN';u.pitch=.55;u.rate=.9;speechSynthesis.speak(u)}
 </script><div id="chat"><button onclick="back()">← 返回</button><h2 id="cname"></h2><div id="msgs"></div>
 <div style="position:fixed;left:18px;right:18px;bottom:18px"><input id="inp" placeholder="自由输入…"><button onclick="send()">发送</button></div></div>
@@ -34,10 +34,10 @@ let cur=null;
 heroes.forEach(h=>{let d=document.createElement('div');d.className='card';
 d.innerHTML=`<img src="${h.img}"><div class="info"><div class="name">${h.name}</div><div class="desc">${h.role}</div><div class="bar"><div class="fill" style="width:${h.like}%"></div></div><div class="desc">好感 ${h.like}</div></div>`;
 d.onclick=()=>openChat(h);grid.appendChild(d)});
-function openChat(h){cur=h;grid.style.display='none';chat.style.display='block';cname.textContent=h.name+' · '+h.role;msgs.innerHTML=`<div class="msg him">${h.open}</div>`}
-function back(){chat.style.display='none';grid.style.display='grid'}
+function openChat(h){cur=h;grid.style.display='none';document.getElementById('systems').style.display='none';chat.style.display='block';scrollTo(0,0);cname.textContent=h.name+' · '+h.role;msgs.innerHTML=`<div class="msg him">${h.open}</div>`}
+function back(){chat.style.display='none';grid.style.display='grid';document.getElementById('systems').style.display='block';scrollTo(0,0)}
 function send(){let v=inp.value.trim();if(!v)return;msgs.innerHTML+=`<div class="msg me">${v}</div>`;inp.value='';cur.like+=3;
 let r=/喜欢|爱/.test(v)?'……再说一次，我想听清楚。':/怕|累|难过/.test(v)?'过来，靠着我。今晚我守着你。':/晚安|睡/.test(v)?'晚安。梦里见，红绳还系着。':'嗯，我在听。你说的，我都记住。';
-setTimeout(()=>{msgs.innerHTML+=`<div class="msg him">${r}</div>`;scrollTo(0,document.body.scrollHeight)},600)}
+msgs.innerHTML+='<div class="msg him" id="typing">对方正在输入…</div>';setTimeout(()=>{document.getElementById('typing').remove();msgs.innerHTML+=`<div class="msg him">${r}</div>`;scrollTo(0,document.body.scrollHeight)},900)}
 inp.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 </script></body></html>
