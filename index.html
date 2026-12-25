@@ -21,7 +21,7 @@ button{padding:16px 20px;border-radius:16px;border:2px solid #fb7185;background:
 <button style="display:block;width:100%" onclick="speak()">男主语音条</button></div></div>
 <script>
 let pity=0;function gacha(){pity++;let c=pity>=10||Math.random()<.1?'SSR · 星舰之约':Math.random()<.4?'SR · 夜话':'R · 心跳';if(c.startsWith('SSR'))pity=0;card.innerHTML='🎴 抽到 '+c+' · 保底 '+pity+'/10<br><img src="heroes/ceo.webp" style="width:100%;border-radius:18px;margin-top:10px">'}
-function speak(){let u=new SpeechSynthesisUtterance('猎人，今晚跟紧我，别怕。');u.lang='zh-CN';u.pitch=.55;u.rate=.9;speechSynthesis.speak(u)}
+function speak(){let u=new SpeechSynthesisUtterance('猎人，今晚跟紧我，别怕。');u.lang='zh-CN';u.pitch=.4;u.rate=.88;let vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('zh'));let m=vs.find(v=>/male|男|Yunyang|Kangkang/i.test(v.name));if(m)u.voice=m;speechSynthesis.speak(u)}
 </script><div id="chat"><button onclick="back()">← 返回</button><h2 id="cname"></h2><div id="msgs"></div>
 <div style="position:fixed;left:18px;right:18px;bottom:18px"><input id="inp" placeholder="自由输入…"><button onclick="send()">发送</button></div></div>
 <script>
