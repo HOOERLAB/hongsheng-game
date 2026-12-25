@@ -9,7 +9,20 @@ input{width:70%;padding:16px;border-radius:16px;border:2px solid #881337;backgro
 button{padding:16px 20px;border-radius:16px;border:2px solid #fb7185;background:#4c0519;color:#fff;font-weight:900}</style></head><body>
 <h1>红绳<span>夜话</span></h1><div class="sub">系 上 红 绳 · 不 许 摘</div>
 <div class="grid" id="grid"></div>
-<div id="chat"><button onclick="back()">← 返回</button><h2 id="cname"></h2><div id="msgs"></div>
+<div id="systems" style="margin-top:22px">
+<div style="border:2px solid #881337;border-radius:22px;padding:18px;margin:14px 0;background:#12060d"><h2>📖 第一章 · 深空初遇</h2><p id="story">警报响起，流浪体撕裂夜空。陆沉星挡在你身前：「别怕，有我。」</p>
+<button style="display:block;width:100%;margin:10px 0" onclick="story.textContent='你并肩作战，他眼底闪过赞赏。第一章完成。'">并肩作战</button>
+<button style="display:block;width:100%;margin:10px 0" onclick="story.textContent='你一击命中，他低笑：不愧是我的猎人。第一章完成。'">主动出击</button></div>
+<div style="border:2px solid #881337;border-radius:22px;padding:18px;margin:14px 0;background:#12060d"><h2>🎴 星愿抽卡</h2><p id="card">保底 0/10</p>
+<button style="display:block;width:100%" onclick="gacha()">抽一次</button></div>
+<div style="border:2px solid #881337;border-radius:22px;padding:18px;margin:14px 0;background:#12060d"><h2>💌 约会 · 📅 签到 · 🎙️ 语音</h2>
+<button style="display:block;width:100%;margin:10px 0" onclick="alert('天文台约会完成，CG解锁')">天文台约会</button>
+<button style="display:block;width:100%;margin:10px 0" onclick="alert('签到成功，金币+100')">每日签到</button>
+<button style="display:block;width:100%" onclick="speak()">男主语音条</button></div></div>
+<script>
+let pity=0;function gacha(){pity++;let c=pity>=10||Math.random()<.1?'SSR · 星舰之约':Math.random()<.4?'SR · 夜话':'R · 心跳';if(c.startsWith('SSR'))pity=0;card.textContent='抽到 '+c+' · 保底 '+pity+'/10'}
+function speak(){let u=new SpeechSynthesisUtterance('猎人，今晚跟紧我，别怕。');u.lang='zh-CN';u.pitch=.55;u.rate=.9;speechSynthesis.speak(u)}
+</script><div id="chat"><button onclick="back()">← 返回</button><h2 id="cname"></h2><div id="msgs"></div>
 <div style="position:fixed;left:18px;right:18px;bottom:18px"><input id="inp" placeholder="自由输入…"><button onclick="send()">发送</button></div></div>
 <script>
 const heroes=[
