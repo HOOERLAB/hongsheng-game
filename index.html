@@ -17,11 +17,11 @@ button{display:block;width:100%;margin:12px 0;padding:19px;border-radius:18px;bo
 心跳<div class="bar"><div class="fill" id="heart" style="background:linear-gradient(90deg,#dc2626,#f87171)"></div></div>
 <div id="story"></div><div id="opts"></div></div>
 <script>
-const chars=[['霸道总裁','🕴️','规矩他定，心跳你乱'],['温柔学长','📚','白衬衫，笑起来有光'],['傲娇年下','🎧','嘴硬心软，耳尖发红'],['腹黑竹马','🌿','从小认识，最懂你'],['清冷医生','🩺','外冷内热，只对你温柔']];
+const chars=[['霸道总裁','heroes/ceo.webp','规矩他定，心跳你乱'],['温柔学长','heroes/senior.webp','白衬衫，笑起来有光'],['傲娇年下','heroes/young.webp','嘴硬心软，耳尖发红'],['腹黑竹马','heroes/senior.webp','从小认识，最懂你'],['清冷医生','heroes/doctor.webp','外冷内热，只对你温柔']];
 const scenes=["夜色里，他站在红绳树下等你。", "他发来消息：「睡了吗？」", "换装间里，他递来三条裙子。", "雨夜，他撑伞站在楼下。", "他低声说：「红绳系上了，就不许摘。」", "咖啡馆里，他记得你不加糖。", "他把外套披到你肩上。", "摩天轮升到最高点，他看向你。", "他问：「明天还来吗？」", "生日那天，他准备了惊喜。", "争吵后，他先低头道歉。", "他牵起你的手，十指相扣。", "星空下，他许了个愿。", "他说：「以后每个冬天都陪你。」", "结局前夜，红绳微微发光。"];const opts=[["走过去握住他的手", 12, 8, 10], ["站着不动，看他先开口", 6, 12, 6], ["笑一下：「规矩我定。」", 8, 4, 15]];
 let like=50,trust=50,heart=50,step=0;
-chars.forEach(c=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<div class="face">${c[1]}</div><div class="name">${c[0]}</div><div class="desc">${c[2]}</div>`;d.onclick=()=>start(c);charsEl=document.getElementById('chars');charsEl.appendChild(d)});
-function start(c){document.getElementById('chars').style.display='none';document.getElementById('game').style.display='block';face.textContent=c[1];cname.textContent=c[0];render()}
+chars.forEach(c=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<img src="${c[1]}" style="width:100%;border-radius:18px"><div class="name">${c[0]}</div><div class="desc">${c[2]}</div>`;d.onclick=()=>start(c);charsEl=document.getElementById('chars');charsEl.appendChild(d)});
+function start(c){document.getElementById('chars').style.display='none';document.getElementById('game').style.display='block';face.innerHTML='<img src="'+c[1]+'" style="width:100%;max-width:420px;border-radius:24px;border:3px solid #facc15">';cname.textContent=c[0];render()}
 function render(){likeEl=document.getElementById('like');likeEl.style.width=Math.min(like,100)+'%';document.getElementById('trust').style.width=Math.min(trust,100)+'%';document.getElementById('heart').style.width=Math.min(heart,100)+'%';
 localStorage.setItem('hongsheng',JSON.stringify({like,trust,heart,step}));
 if(step>=scenes.length){story.innerHTML='🏆 结局：心动段位 '+(like>110?'王者':like>90?'钻石':'黄金')+'<br>好感'+like+' · 信任'+trust+' · 心跳'+heart+'<br>截图分享你的段位';optsEl=document.getElementById('opts');optsEl.innerHTML='<button onclick="location.reload()">再玩一次</button>';return}
