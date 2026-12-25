@@ -33,6 +33,15 @@ input{width:100%;padding:16px;border-radius:16px;border:2px solid #7c3aed;backgr
 <div class="glass"><h2>⚔️ 打流浪体</h2><p>点击攻击，赢了加好感。血量 <b id="hp">30</b></p><button onclick="hit()">攻击</button></div>
 <div class="glass"><h2>🌐 朋友圈</h2><p>陆沉星：今晚的星空，只想和一个人看。</p><button onclick="alert('已点赞，他回复：就知道你会来。')">点赞评论</button></div>
 <div class="glass"><h2>💾 存档</h2><button onclick="exportSave()">导出存档</button><button onclick="importSave()">导入存档</button></div>
+<canvas id="stars" style="position:fixed;inset:0;z-index:-1"></canvas>
+<script>
+let c=document.getElementById('stars'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+let pts=Array.from({length:140},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+0.5,s:Math.random()*0.6+0.2}));
+(function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#c4b5fd';pts.forEach(p=>{x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();p.y+=p.s;if(p.y>c.height)p.y=0});requestAnimationFrame(draw)})();
+document.addEventListener('touchmove',e=>{let t=e.touches[0];document.querySelectorAll('.hero').forEach(el=>{el.style.transform=`translate(${(t.clientX/innerWidth-.5)*10}px,${(t.clientY/innerHeight-.5)*10}px) scale(1.02)`})});
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.92;u.pitch=.8;speechSynthesis.speak(u)}
+</script>
+<div class="glass"><h2>🎙️ 男主语音</h2><button onclick="speak('猎人，今晚跟紧我，别怕。')">播放陆沉星语音条</button></div>
 <div class="nav"><div>🏠<br>主页</div><div>💬<br>聊天</div><div>📖<br>剧情</div><div>🎴<br>抽卡</div><div>👤<br>我的</div></div>
 <script>
 let S=JSON.parse(localStorage.getItem('deepspace')||'{"like":50,"stam":100,"coin":1280,"pity":0,"cards":[]}');
