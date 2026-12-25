@@ -1,36 +1,15 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>红绳夜话</title>
-<style>body{margin:0;background:linear-gradient(180deg,#1a0b2e,#0d0a18);color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;padding:18px;text-align:center}
-h1{color:#ffd778;font-size:38px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.card{border:3px solid #7c3aed;border-radius:24px;padding:24px 10px;background:linear-gradient(160deg,#3b1663,#160a30);cursor:pointer;transition:.2s}
-.card:active{border-color:#facc15;transform:scale(.97)}.face{font-size:72px}.name{font-weight:800;font-size:21px;color:#fde0ff}.desc{color:#d8c8f0;font-size:15px;margin-top:6px;line-height:1.5}
-.bar{background:#2d195f;border-radius:999px;height:24px;margin:8px 0;overflow:hidden}.fill{height:100%;transition:width .5s}
-button{display:block;width:100%;margin:12px 0;padding:19px;border-radius:18px;border:3px solid #facc15;background:#35155f;color:#aad4ff;font-size:18px;font-weight:700}
-#story{font-size:21px;line-height:1.8;margin:24px 0;min-height:100px;background:rgba(35,20,65,.8);border:2px solid #7c3aed;border-radius:22px;padding:22px}
-.dress button{display:inline-block;width:auto;margin:6px;padding:12px 20px}</style></head><body>
-<h1>🌙 红绳夜话 🧵</h1><p>选你的男主 · 换装 · 约会 · 多结局</p>
-<div class="dress"><h3>换装间</h3><div id="outfit" style="font-size:64px">👗</div>
-<button onclick="outfit.textContent='👗'">酒红裙</button><button onclick="outfit.textContent='👘'">白裙子</button><button onclick="outfit.textContent='🧥'">针织衫</button><button onclick="outfit.textContent='👑'">公主裙</button></div>
-<div id="systems" style="margin:24px 0">
-<h3>💬 短信</h3><div style="text-align:left;background:#1c1238;border-radius:20px;padding:18px"><p>他：睡了吗？</p><p style="text-align:right;color:#f9a8d4">你：没，在等你。</p><p>他：那开门，我在楼下。</p></div>
-<h3>🎴 抽卡</h3><button onclick="alert(['SSR · 红绳之约','SR · 夜话','R · 心跳'][Math.floor(Math.random()*3)])">抽一次</button>
-<h3>📅 每日签到</h3><button onclick="alert('签到成功，好感+5')">签到</button>
-<h3>⚔️ 战斗</h3><button onclick="alert('战斗胜利，心跳+10')">开始战斗</button>
-<h3>🎙️ 语音</h3><button onclick="alert('语音条：晚安，明天见。')">播放语音</button>
-</div><div class="grid" id="chars"></div>
-<div id="game" style="display:none"><div class="face" id="face"></div><h2 id="cname"></h2>
-好感度<div class="bar"><div class="fill" id="like" style="background:linear-gradient(90deg,#db2777,#f472b6)"></div></div>
-信任<div class="bar"><div class="fill" id="trust" style="background:linear-gradient(90deg,#2563eb,#60a5fa)"></div></div>
-心跳<div class="bar"><div class="fill" id="heart" style="background:linear-gradient(90deg,#dc2626,#f87171)"></div></div>
-<div id="story"></div><div id="opts"></div></div>
-<script>
-const chars=[['霸道总裁','heroes/ceo.webp','规矩他定，心跳你乱'],['温柔学长','heroes/senior.webp','白衬衫，笑起来有光'],['傲娇年下','heroes/young.webp','嘴硬心软，耳尖发红'],['腹黑竹马','heroes/senior.webp','从小认识，最懂你'],['清冷医生','heroes/doctor.webp','外冷内热，只对你温柔']];
-const scenes=["夜色里，他站在红绳树下等你。", "他发来消息：「睡了吗？」", "换装间里，他递来三条裙子。", "雨夜，他撑伞站在楼下。", "他低声说：「红绳系上了，就不许摘。」", "咖啡馆里，他记得你不加糖。", "他把外套披到你肩上。", "摩天轮升到最高点，他看向你。", "他问：「明天还来吗？」", "生日那天，他准备了惊喜。", "争吵后，他先低头道歉。", "他牵起你的手，十指相扣。", "星空下，他许了个愿。", "他说：「以后每个冬天都陪你。」", "结局前夜，红绳微微发光。"];const opts=[["走过去握住他的手", 12, 8, 10], ["站着不动，看他先开口", 6, 12, 6], ["笑一下：「规矩我定。」", 8, 4, 15]];
-let like=50,trust=50,heart=50,step=0;
-chars.forEach(c=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<img src="${c[1]}" style="width:100%;border-radius:18px"><div class="name">${c[0]}</div><div class="desc">${c[2]}</div>`;d.onclick=()=>start(c);charsEl=document.getElementById('chars');charsEl.appendChild(d)});
-function start(c){document.getElementById('chars').style.display='none';document.getElementById('game').style.display='block';face.innerHTML='<img src="'+c[1]+'" style="width:100%;max-width:420px;border-radius:24px;border:3px solid #facc15">';cname.textContent=c[0];render()}
-function render(){likeEl=document.getElementById('like');likeEl.style.width=Math.min(like,100)+'%';document.getElementById('trust').style.width=Math.min(trust,100)+'%';document.getElementById('heart').style.width=Math.min(heart,100)+'%';
-localStorage.setItem('hongsheng',JSON.stringify({like,trust,heart,step}));
-if(step>=scenes.length){story.innerHTML='🏆 结局：心动段位 '+(like>110?'王者':like>90?'钻石':'黄金')+'<br>好感'+like+' · 信任'+trust+' · 心跳'+heart+'<br>截图分享你的段位';optsEl=document.getElementById('opts');optsEl.innerHTML='<button onclick="location.reload()">再玩一次</button>';return}
-story.textContent='第'+(step+1)+'幕 · '+scenes[step];let o=document.getElementById('opts');o.innerHTML='';
-opts.forEach(x=>{let b=document.createElement('button');b.textContent=x[0];b.onclick=()=>{like+=x[1];trust+=x[2];heart+=x[3];step++;render()};o.appendChild(b)})}
-</script></body></html>
+<style>*{box-sizing:border-box}body{margin:0;background:#120826;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif}
+.hero{position:relative;height:100vh;background:url(hero.webp) center/cover}
+.top{position:absolute;top:0;left:0;right:0;padding:20px;display:flex;justify-content:space-between;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+.logo{font-size:28px;font-weight:900;color:#ffd778}.res{color:#fde0ff}
+.side{position:absolute;right:16px;top:28%;display:flex;flex-direction:column;gap:14px}
+.side div{background:rgba(40,16,80,.72);border:2px solid #f472b6;border-radius:20px;padding:14px 18px;font-weight:800;text-align:center;backdrop-filter:blur(6px)}
+.name{position:absolute;left:22px;bottom:120px}.name h1{font-size:44px;margin:0;text-shadow:0 4px 20px #000}.name p{color:#fde0ff;font-size:18px}
+.nav{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(18,8,38,.88);border-top:2px solid #7c3aed;padding:14px 6px 22px;text-align:center;font-weight:800}
+.nav span{font-size:26px;display:block}</style></head><body>
+<div class="hero"><div class="top"><div class="logo">红绳夜话</div><div class="res">💎 1280 &nbsp; ❤️ 520</div></div>
+<div class="side"><div>💬<br>短信</div><div>🎴<br>抽卡</div><div>👗<br>换装</div><div>📅<br>签到</div></div>
+<div class="name"><h1>霸道总裁</h1><p>规矩他定，心跳你乱 · 好感 Lv.12</p></div>
+<div class="nav"><div><span>🏠</span>主页</div><div><span>💌</span>约会</div><div><span>⚔️</span>战斗</div><div><span>🎙️</span>语音</div><div><span>👤</span>我的</div></div></div>
+</body></html>
