@@ -1,33 +1,30 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>红绳夜话</title>
-<style>body{margin:0;background:#140a24;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;padding:18px;text-align:center}
-h1{color:#ffd778}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
-.card{border:3px solid #7c3aed;border-radius:22px;padding:22px 10px;background:linear-gradient(160deg,#2a124f,#160a30);cursor:pointer}
-.card:active{border-color:#facc15}.face{font-size:64px}.name{font-weight:800;font-size:20px;color:#fde0ff}.desc{color:#d8c8f0;font-size:15px;margin-top:6px}
-.bar{background:#2d195f;border-radius:999px;height:22px;margin:8px 0;overflow:hidden;text-align:left}.fill{height:100%;background:linear-gradient(90deg,#db2777,#f472b6);width:50%}
-button{display:block;width:100%;margin:12px 0;padding:18px;border-radius:18px;border:3px solid #facc15;background:#35155f;color:#aad4ff;font-size:18px;font-weight:700}
-#story{font-size:20px;line-height:1.7;margin:22px 0;min-height:90px}</style></head><body>
-<h1>红绳夜话</h1><div style="font-size:90px">🌙💌🧵</div><p>选你的男主</p><div class="grid" id="chars"></div>
+<style>body{margin:0;background:linear-gradient(180deg,#1a0b2e,#0d0a18);color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;padding:18px;text-align:center}
+h1{color:#ffd778;font-size:38px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.card{border:3px solid #7c3aed;border-radius:24px;padding:24px 10px;background:linear-gradient(160deg,#3b1663,#160a30);cursor:pointer;transition:.2s}
+.card:active{border-color:#facc15;transform:scale(.97)}.face{font-size:72px}.name{font-weight:800;font-size:21px;color:#fde0ff}.desc{color:#d8c8f0;font-size:15px;margin-top:6px;line-height:1.5}
+.bar{background:#2d195f;border-radius:999px;height:24px;margin:8px 0;overflow:hidden}.fill{height:100%;transition:width .5s}
+button{display:block;width:100%;margin:12px 0;padding:19px;border-radius:18px;border:3px solid #facc15;background:#35155f;color:#aad4ff;font-size:18px;font-weight:700}
+#story{font-size:21px;line-height:1.8;margin:24px 0;min-height:100px;background:rgba(35,20,65,.8);border:2px solid #7c3aed;border-radius:22px;padding:22px}
+.dress button{display:inline-block;width:auto;margin:6px;padding:12px 20px}</style></head><body>
+<h1>🌙 红绳夜话 🧵</h1><p>选你的男主 · 换装 · 约会 · 多结局</p>
+<div class="dress"><h3>换装间</h3><div id="outfit" style="font-size:64px">👗</div>
+<button onclick="outfit.textContent='👗'">酒红裙</button><button onclick="outfit.textContent='👘'">白裙子</button><button onclick="outfit.textContent='🧥'">针织衫</button><button onclick="outfit.textContent='👑'">公主裙</button></div>
+<div class="grid" id="chars"></div>
 <div id="game" style="display:none"><div class="face" id="face"></div><h2 id="cname"></h2>
-好感度<div class="bar"><div class="fill" id="like"></div></div>
+好感度<div class="bar"><div class="fill" id="like" style="background:linear-gradient(90deg,#db2777,#f472b6)"></div></div>
 信任<div class="bar"><div class="fill" id="trust" style="background:linear-gradient(90deg,#2563eb,#60a5fa)"></div></div>
 心跳<div class="bar"><div class="fill" id="heart" style="background:linear-gradient(90deg,#dc2626,#f87171)"></div></div>
 <div id="story"></div><div id="opts"></div></div>
 <script>
 const chars=[['霸道总裁','🕴️','规矩他定，心跳你乱'],['温柔学长','📚','白衬衫，笑起来有光'],['傲娇年下','🎧','嘴硬心软，耳尖发红'],['腹黑竹马','🌿','从小认识，最懂你'],['清冷医生','🩺','外冷内热，只对你温柔']];
+const scenes=["夜色里，他站在红绳树下等你。", "他发来消息：「睡了吗？」", "换装间里，他递来三条裙子。", "雨夜，他撑伞站在楼下。", "他低声说：「红绳系上了，就不许摘。」", "咖啡馆里，他记得你不加糖。", "他把外套披到你肩上。", "摩天轮升到最高点，他看向你。", "他问：「明天还来吗？」", "生日那天，他准备了惊喜。", "争吵后，他先低头道歉。", "他牵起你的手，十指相扣。", "星空下，他许了个愿。", "他说：「以后每个冬天都陪你。」", "结局前夜，红绳微微发光。"];const opts=[["走过去握住他的手", 12, 8, 10], ["站着不动，看他先开口", 6, 12, 6], ["笑一下：「规矩我定。」", 8, 4, 15]];
 let like=50,trust=50,heart=50,step=0;
-const scenes=[
-['「你终于来了，我等你很久了。」他抬眼看你。',[['走过去握住他的手',10,5,10],['站着不动，看他先开口',5,10,5],['笑一下：「规矩我定。」',5,0,15]]],
-['夜风吹过，他把外套披到你肩上。',[['靠过去一点',10,10,10],['道谢，拉紧外套',5,10,5],['逗他：「这么体贴？」',10,5,10]]],
-['红绳在腕间晃了晃，他低声问：「明天还来吗？」',[['「来，天天来。」',15,10,10],['「看你表现。」',10,5,15],['伸出小指：「拉钩。」',10,15,10]]]
-['他发来消息：「睡了吗？」',[['秒回：「没，在等你。」',10,5,10],['故意晚回十分钟',5,5,10],['发一张自拍过去',10,0,15]]],
-['换装间里，他递来三条裙子。',[['选酒红裙',10,5,15],['选白裙子',5,10,5],['让他帮你选',10,10,10]]],
-['雨夜，他撑伞站在楼下。',[['跑过去扑进伞下',15,10,10],['慢慢走过去',5,10,5],['逗他：「等多久了？」',10,5,10]]],
-['他低声说：「红绳系上了，就不许摘。」',[['伸手让他系紧',15,15,10],['笑：「看你本事。」',10,5,15],['轻轻点头',10,15,5]]],
-];
-chars.forEach(c=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<div class="face">${c[1]}</div><div class="name">${c[0]}</div><div class="desc">${c[2]}</div>`;d.onclick=()=>start(c);document.getElementById('chars').appendChild(d)});
-function start(c){document.getElementById('chars').style.display='none';document.getElementById('game').style.display='block';document.getElementById('face').textContent=c[1];document.getElementById('cname').textContent=c[0];render()}
-function render(){document.getElementById('like').style.width=like+'%';document.getElementById('trust').style.width=trust+'%';document.getElementById('heart').style.width=heart+'%';
-if(step>=scenes.length){document.getElementById('story').textContent='结局：心动段位 '+(like>75?'王者':'钻石')+' · 好感'+like+' 信任'+trust+' 心跳'+heart;document.getElementById('opts').innerHTML='<button onclick="location.reload()">再玩一次</button>';return}
-document.getElementById('story').textContent=scenes[step][0];let o=document.getElementById('opts');o.innerHTML='';
-scenes[step][1].forEach(x=>{let b=document.createElement('button');b.textContent=x[0];b.onclick=()=>{like+=x[1];trust+=x[2];heart+=x[3];step++;render()};o.appendChild(b)})}
+chars.forEach(c=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<div class="face">${c[1]}</div><div class="name">${c[0]}</div><div class="desc">${c[2]}</div>`;d.onclick=()=>start(c);charsEl=document.getElementById('chars');charsEl.appendChild(d)});
+function start(c){document.getElementById('chars').style.display='none';document.getElementById('game').style.display='block';face.textContent=c[1];cname.textContent=c[0];render()}
+function render(){likeEl=document.getElementById('like');likeEl.style.width=Math.min(like,100)+'%';document.getElementById('trust').style.width=Math.min(trust,100)+'%';document.getElementById('heart').style.width=Math.min(heart,100)+'%';
+localStorage.setItem('hongsheng',JSON.stringify({like,trust,heart,step}));
+if(step>=scenes.length){story.innerHTML='🏆 结局：心动段位 '+(like>110?'王者':like>90?'钻石':'黄金')+'<br>好感'+like+' · 信任'+trust+' · 心跳'+heart+'<br>截图分享你的段位';optsEl=document.getElementById('opts');optsEl.innerHTML='<button onclick="location.reload()">再玩一次</button>';return}
+story.textContent='第'+(step+1)+'幕 · '+scenes[step];let o=document.getElementById('opts');o.innerHTML='';
+opts.forEach(x=>{let b=document.createElement('button');b.textContent=x[0];b.onclick=()=>{like+=x[1];trust+=x[2];heart+=x[3];step++;render()};o.appendChild(b)})}
 </script></body></html>
