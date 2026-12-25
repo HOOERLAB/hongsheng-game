@@ -39,7 +39,7 @@ let c=document.getElementById('stars'),x=c.getContext('2d');c.width=innerWidth;c
 let pts=Array.from({length:140},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+0.5,s:Math.random()*0.6+0.2}));
 (function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#c4b5fd';pts.forEach(p=>{x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();p.y+=p.s;if(p.y>c.height)p.y=0});requestAnimationFrame(draw)})();
 document.addEventListener('touchmove',e=>{let t=e.touches[0];document.querySelectorAll('.hero').forEach(el=>{el.style.transform=`translate(${(t.clientX/innerWidth-.5)*10}px,${(t.clientY/innerHeight-.5)*10}px) scale(1.02)`})});
-function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.92;u.pitch=.8;speechSynthesis.speak(u)}
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.9;u.pitch=.55;let vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('zh'));let m=vs.find(v=>/male|男|Yunyang|Kangkang|Chen/i.test(v.name))||vs[vs.length-1];if(m)u.voice=m;speechSynthesis.speak(u)}
 </script>
 <div class="glass"><h2>🎙️ 男主语音</h2><button onclick="speak('猎人，今晚跟紧我，别怕。')">播放陆沉星语音条</button></div>
 <div class="nav"><div>🏠<br>主页</div><div>💬<br>聊天</div><div>📖<br>剧情</div><div>🎴<br>抽卡</div><div>👤<br>我的</div></div>
