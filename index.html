@@ -10,7 +10,13 @@ button{display:block;width:100%;margin:12px 0;padding:19px;border-radius:18px;bo
 <h1>🌙 红绳夜话 🧵</h1><p>选你的男主 · 换装 · 约会 · 多结局</p>
 <div class="dress"><h3>换装间</h3><div id="outfit" style="font-size:64px">👗</div>
 <button onclick="outfit.textContent='👗'">酒红裙</button><button onclick="outfit.textContent='👘'">白裙子</button><button onclick="outfit.textContent='🧥'">针织衫</button><button onclick="outfit.textContent='👑'">公主裙</button></div>
-<div class="grid" id="chars"></div>
+<div id="systems" style="margin:24px 0">
+<h3>💬 短信</h3><div style="text-align:left;background:#1c1238;border-radius:20px;padding:18px"><p>他：睡了吗？</p><p style="text-align:right;color:#f9a8d4">你：没，在等你。</p><p>他：那开门，我在楼下。</p></div>
+<h3>🎴 抽卡</h3><button onclick="alert(['SSR · 红绳之约','SR · 夜话','R · 心跳'][Math.floor(Math.random()*3)])">抽一次</button>
+<h3>📅 每日签到</h3><button onclick="alert('签到成功，好感+5')">签到</button>
+<h3>⚔️ 战斗</h3><button onclick="alert('战斗胜利，心跳+10')">开始战斗</button>
+<h3>🎙️ 语音</h3><button onclick="alert('语音条：晚安，明天见。')">播放语音</button>
+</div><div class="grid" id="chars"></div>
 <div id="game" style="display:none"><div class="face" id="face"></div><h2 id="cname"></h2>
 好感度<div class="bar"><div class="fill" id="like" style="background:linear-gradient(90deg,#db2777,#f472b6)"></div></div>
 信任<div class="bar"><div class="fill" id="trust" style="background:linear-gradient(90deg,#2563eb,#60a5fa)"></div></div>
