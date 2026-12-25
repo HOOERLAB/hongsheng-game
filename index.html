@@ -6,7 +6,12 @@ input{width:100%;padding:16px;border-radius:16px;border:2px solid #7c3aed;backgr
 .msg{margin:10px 0;padding:12px 16px;border-radius:18px;max-width:85%}.him{background:rgba(255,255,255,.12)}.me{background:#6d28d9;margin-left:auto;text-align:right}
 .bar{background:#2d195f;height:20px;border-radius:999px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#db2777,#a78bfa);transition:.4s}
 .nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(10,5,30,.94);border-top:1px solid #7c3aed;padding:12px 4px 22px;text-align:center;font-weight:800}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid img{width:100%;border-radius:18px}</style></head><body>
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid img{width:100%;border-radius:18px}@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.02)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes flip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 12px rgba(167,139,250,.5)}50%{box-shadow:0 0 34px rgba(219,39,119,.9)}}
+.hero{animation:float 4s ease-in-out infinite}.glass{animation:fadeUp .7s both}button:active{transform:scale(.96)}#card{animation:flip .6s both;font-size:22px;color:#fde68a}.hit{animation:shake .3s}</style></head><body>
 <h1>🌌 红绳夜话 · 深空都市</h1>
 <div class="glass">猎人档案 · 好感 <b id="like">50</b> · 体力 <b id="stam">100</b> · 金币 <b id="coin">1280</b>
 <div class="bar"><div class="fill" id="likebar" style="width:50%"></div></div>
@@ -38,7 +43,7 @@ let r=v.includes('喜欢')?'陆沉星：……我也是。':v.includes('怕')?'�
 setTimeout(()=>{chat.innerHTML+=`<div class="msg him">${r}</div>`;save()},500);save()}
 function choice(n,t){S.like+=n;story.textContent=t+' 第一章完成，好感+'+n;save()}
 function date(place,img){S.like+=10;cg.innerHTML=`<p>${place}约会完成，CG已解锁进相册，好感+10</p><img class="hero" src="${img}">`;save()}
-function gacha(){S.pity++;let r=Math.random();let c=S.pity>=10||r<.1?'SSR · 星舰之约':r<.4?'SR · 夜话':'R · 心跳';if(c.startsWith('SSR'))S.pity=0;S.cards.push(c);card.textContent='抽到 '+c;save()}
+function gacha(){S.pity++;let r=Math.random();let c=S.pity>=10||r<.1?'SSR · 星舰之约':r<.4?'SR · 夜话':'R · 心跳';if(c.startsWith('SSR'))S.pity=0;S.cards.push(c);card.style.animation='none';void card.offsetWidth;card.style.animation='';card.textContent='🎴 抽到 '+c;save()}
 let hpv=30;function hit(){hpv-=10;hp.textContent=Math.max(hpv,0);if(hpv<=0){S.like+=10;alert('胜利！好感+10');hpv=30;hp.textContent=30;save()}}
 function exportSave(){prompt('复制存档',JSON.stringify(S))}
 function importSave(){let v=prompt('粘贴存档');if(v){S=JSON.parse(v);save();alert('导入成功')}}
