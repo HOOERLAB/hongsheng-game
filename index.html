@@ -1,12 +1,46 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>红绳夜话</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif}
-.hero{position:relative;height:100vh;background:url(home.webp) center/cover}
-.top{position:absolute;top:0;left:0;right:0;padding:22px;text-align:center;background:linear-gradient(rgba(0,0,0,.7),transparent)}
-.logo{font-size:36px;font-weight:900;letter-spacing:6px}.logo span{color:#e11d48}.sub{color:#fda4af;margin-top:6px;letter-spacing:3px}
-.enter{position:absolute;left:50%;transform:translateX(-50%);bottom:130px;background:linear-gradient(90deg,#881337,#e11d48);border:2px solid #fb7185;color:#fff;font-size:22px;font-weight:900;padding:18px 54px;border-radius:999px;box-shadow:0 0 34px rgba(225,29,72,.75)}
-.nav{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(0,0,0,.88);border-top:1px solid #881337;padding:14px 6px 24px;text-align:center;font-weight:800;color:#fecdd3}
-.nav span{font-size:25px;display:block}</style></head><body>
-<div class="hero"><div class="top"><div class="logo">红绳<span>夜话</span></div><div class="sub">系 上 红 绳 · 不 许 摘</div></div>
-<button class="enter">进入夜话</button>
-<div class="nav"><div><span>🏠</span>主页</div><div><span>💌</span>约会</div><div><span>💬</span>短信</div><div><span>🎴</span>抽卡</div><div><span>👤</span>我的</div></div></div>
-</body></html>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>红绳夜话 · 深空都市</title>
+<style>*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b0620,#160a35);color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;padding:16px 16px 96px}
+h1{color:#c4b5fd;text-align:center}.glass{background:rgba(255,255,255,.08);border:1px solid rgba(196,181,253,.45);border-radius:22px;padding:18px;margin:14px 0;backdrop-filter:blur(10px)}
+img.hero{width:100%;border-radius:24px;border:2px solid #7c3aed}button{display:block;width:100%;margin:10px 0;padding:16px;border-radius:16px;border:2px solid #a78bfa;background:rgba(76,29,149,.75);color:#e0e7ff;font-size:17px;font-weight:800}
+input{width:100%;padding:16px;border-radius:16px;border:2px solid #7c3aed;background:#120826;color:#fff;font-size:17px}
+.msg{margin:10px 0;padding:12px 16px;border-radius:18px;max-width:85%}.him{background:rgba(255,255,255,.12)}.me{background:#6d28d9;margin-left:auto;text-align:right}
+.bar{background:#2d195f;height:20px;border-radius:999px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#db2777,#a78bfa);transition:.4s}
+.nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(10,5,30,.94);border-top:1px solid #7c3aed;padding:12px 4px 22px;text-align:center;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid img{width:100%;border-radius:18px}</style></head><body>
+<h1>🌌 红绳夜话 · 深空都市</h1>
+<div class="glass">猎人档案 · 好感 <b id="like">50</b> · 体力 <b id="stam">100</b> · 金币 <b id="coin">1280</b>
+<div class="bar"><div class="fill" id="likebar" style="width:50%"></div></div>
+<button onclick="sign()">📅 每日签到</button></div>
+<img class="hero" src="heroes/ceo.webp"><div class="glass"><h2>陆沉星 · 星舰指挥官</h2><p>超能力：星舰共鸣。冷面医生沈烬、天才黑客顾夜阑、神秘画家裴无咎在图鉴中等你。</p>
+<div class="grid"><img src="heroes/doctor.webp"><img src="heroes/young.webp"></div></div>
+<div class="glass"><h2>💬 聊天 · 自由输入</h2><div id="chat"><div class="msg him">陆沉星：猎人，今晚深空都市有流浪体出没，跟紧我。</div><div class="msg him">🎙️ 语音条 12″</div><div class="msg him">😏</div></div>
+<input id="inp" placeholder="自由输入回复…"><button onclick="send()">发送</button></div>
+<div class="glass"><h2>📖 第一章 · 深空初遇</h2><p id="story">警报响起，流浪体撕裂夜空。陆沉星挡在你身前：「别怕，有我。」</p>
+<button onclick="choice(10,'你握紧武器与他并肩作战，他眼底闪过赞赏。')">并肩作战</button>
+<button onclick="choice(5,'你退到他身后，他护得更紧了。')">躲到他身后</button>
+<button onclick="choice(15,'你冲上前一击命中，他低笑：「不愧是我的猎人。」')">主动出击</button></div>
+<div class="glass"><h2>💌 约会</h2>
+<button onclick="date('咖啡馆','heroes/senior.webp')">咖啡馆</button>
+<button onclick="date('天文台','heroes/ceo.webp')">天文台</button>
+<button onclick="date('海边','heroes/young.webp')">海边</button>
+<div id="cg"></div></div>
+<div class="glass"><h2>🎴 星愿抽卡</h2><p>保底进度 <b id="pity">0</b>/10</p><button onclick="gacha()">抽一次</button><p id="card"></p><p>图鉴：<span id="album">暂无</span></p></div>
+<div class="glass"><h2>⚔️ 打流浪体</h2><p>点击攻击，赢了加好感。血量 <b id="hp">30</b></p><button onclick="hit()">攻击</button></div>
+<div class="glass"><h2>🌐 朋友圈</h2><p>陆沉星：今晚的星空，只想和一个人看。</p><button onclick="alert('已点赞，他回复：就知道你会来。')">点赞评论</button></div>
+<div class="glass"><h2>💾 存档</h2><button onclick="exportSave()">导出存档</button><button onclick="importSave()">导入存档</button></div>
+<div class="nav"><div>🏠<br>主页</div><div>💬<br>聊天</div><div>📖<br>剧情</div><div>🎴<br>抽卡</div><div>👤<br>我的</div></div>
+<script>
+let S=JSON.parse(localStorage.getItem('deepspace')||'{"like":50,"stam":100,"coin":1280,"pity":0,"cards":[]}');
+function save(){localStorage.setItem('deepspace',JSON.stringify(S));like.textContent=S.like;stam.textContent=S.stam;coin.textContent=S.coin;pity.textContent=S.pity;likebar.style.width=Math.min(S.like,100)+'%';album.textContent=S.cards.join('、')||'暂无'}
+function sign(){S.coin+=100;S.stam=100;save();alert('签到成功，金币+100，体力回满')}
+function send(){let v=inp.value.trim();if(!v)return;chat.innerHTML+=`<div class="msg me">${v}</div>`;inp.value='';S.like+=3;
+let r=v.includes('喜欢')?'陆沉星：……我也是。':v.includes('怕')?'陆沉星：别怕，我在。':'陆沉星：嗯，我听着。继续说。';
+setTimeout(()=>{chat.innerHTML+=`<div class="msg him">${r}</div>`;save()},500);save()}
+function choice(n,t){S.like+=n;story.textContent=t+' 第一章完成，好感+'+n;save()}
+function date(place,img){S.like+=10;cg.innerHTML=`<p>${place}约会完成，CG已解锁进相册，好感+10</p><img class="hero" src="${img}">`;save()}
+function gacha(){S.pity++;let r=Math.random();let c=S.pity>=10||r<.1?'SSR · 星舰之约':r<.4?'SR · 夜话':'R · 心跳';if(c.startsWith('SSR'))S.pity=0;S.cards.push(c);card.textContent='抽到 '+c;save()}
+let hpv=30;function hit(){hpv-=10;hp.textContent=Math.max(hpv,0);if(hpv<=0){S.like+=10;alert('胜利！好感+10');hpv=30;hp.textContent=30;save()}}
+function exportSave(){prompt('复制存档',JSON.stringify(S))}
+function importSave(){let v=prompt('粘贴存档');if(v){S=JSON.parse(v);save();alert('导入成功')}}
+save();
+</script></body></html>
